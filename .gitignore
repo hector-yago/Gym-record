@@ -26,3 +26,7 @@ replay_pid*
 # IDE y temporales
 .idea/
 node_modules/
+
+# Inventario de gimnasio: generados con fotos de Salter (uso personal, no publicar en Pages)
+prototipos/mapa-gimnasio.html
+prototipos/maquinas-salter.json

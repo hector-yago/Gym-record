@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi gimnasio · máquinas y plano</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#16181d;--mut:#5d6573;--line:#d9dde3;--acc:#0a6cff;--acc-ink:#fff;--ok:#12803c;--warn:#b45309;--cell:76px;--hl:#e8f1ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1115;--card:#1a1d24;--ink:#eceef2;--mut:#9aa3b2;--line:#2c313b;--acc:#5aa2ff;--acc-ink:#07101f;--ok:#4cc27a;--warn:#f0a548;--hl:#1b2a42}}
+:root[data-theme=dark]{--bg:#0f1115;--card:#1a1d24;--ink:#eceef2;--mut:#9aa3b2;--line:#2c313b;--acc:#5aa2ff;--acc-ink:#07101f;--ok:#4cc27a;--warn:#f0a548;--hl:#1b2a42}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 16px 40px}
+header{max-width:1400px;margin:0 auto;padding:14px 0 6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1{font-size:20px;margin:0}
+.sub{color:var(--mut);font-size:13px;margin:0}
+main{max-width:1400px;margin:0 auto}
+nav.tabs{display:flex;gap:6px;margin:8px 0 12px;border-bottom:1px solid var(--line)}
+nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:inherit;color:var(--mut);cursor:pointer;min-height:44px}
+nav.tabs button[aria-current=page]{color:var(--ink);border-color:var(--acc);font-weight:600}
+.btn{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer;min-height:40px}
+.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.btn.sm{min-height:32px;padding:4px 8px;font-size:13px}
+.btn.danger{color:var(--warn)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+input[type=search],input[type=text],input[type=number],select,textarea{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;min-height:40px}
+input[type=number]{width:76px}
+textarea{width:100%;min-height:70px}
+.count{color:var(--mut);font-size:13px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;content-visibility:auto;contain-intrinsic-size:340px}
+.card.own{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
+.card .ph{background:#fff;aspect-ratio:236/305;display:flex;align-items:center;justify-content:center}
+.card .ph img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.card .bd{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .nm{font-weight:600}
+.meta{color:var(--mut);font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:11.5px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--mut)}
+.own-l{display:flex;align-items:center;gap:8px;padding:10px;border-top:1px solid var(--line);cursor:pointer;min-height:44px;font-weight:500}
+.own-l input{width:22px;height:22px;accent-color:var(--ok)}
+.warn{color:var(--warn)}
+/* plano */
+.plan-wrap{display:grid;grid-template-columns:230px 1fr;gap:14px;align-items:start}
+@media (max-width:820px){.plan-wrap{grid-template-columns:1fr}}
+.pal{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;position:sticky;top:8px;max-height:calc(100vh - 20px);display:flex;flex-direction:column;gap:8px}
+@media (max-width:820px){.pal{position:static;max-height:none}}
+.pal-list{overflow:auto;display:flex;flex-direction:column;gap:6px;min-height:60px;max-height:60vh}
+@media (max-width:820px){.pal-list{flex-direction:row;max-height:none;padding-bottom:6px}}
+.pm{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:4px 6px;background:var(--bg);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;flex:0 0 auto}
+@media (max-width:820px){.pm{touch-action:pan-x;width:200px}}
+.pm img{width:38px;height:48px;object-fit:contain;background:#fff;border-radius:4px;pointer-events:none}
+.pm span{font-size:12.5px;line-height:1.2}
+.pm.sel{outline:2px solid var(--acc);background:var(--hl)}
+.pal.drop{outline:2px dashed var(--acc)}
+.board{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.zones{display:flex;gap:28px;width:max-content}
+.zone h3{margin:0 0 6px;font-size:13px;color:var(--mut)}
+.zg{display:grid;gap:4px}
+.cell{width:var(--cell);height:calc(var(--cell)*1.25);border:1px dashed var(--line);border-radius:8px;position:relative;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--mut);user-select:none;-webkit-user-select:none}
+.cell.over{background:var(--hl);border-color:var(--acc)}
+.cell .ix{position:absolute;top:1px;left:3px;opacity:.55}
+.cell .pm{position:absolute;inset:0;flex-direction:column;justify-content:center;gap:2px;padding:2px;text-align:center;touch-action:none;border-radius:7px;width:auto}
+.cell .pm img{width:calc(var(--cell) - 14px);height:calc(var(--cell)*.8 - 10px)}
+.cell .pm span{font-size:10px}
+.legend{color:var(--mut);font-size:13px;margin:6px 0 10px}
+.ghost{position:fixed;z-index:50;pointer-events:none;opacity:.9;transform:translate(-50%,-50%);box-shadow:0 8px 24px rgba(0,0,0,.35);width:auto}
+.trash{border:1px dashed var(--line);border-radius:8px;padding:8px;text-align:center;color:var(--mut);font-size:13px}
+.trash.over{border-color:var(--warn);color:var(--warn)}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:16px;max-width:min(520px,94vw);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog .big{background:#fff;border-radius:8px;display:block;margin:0 auto 10px;max-height:300px;max-width:100%;object-fit:contain}
+label.f{display:flex;flex-direction:column;gap:3px;margin:8px 0;font-size:13px;color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:60}
+.hide{display:none!important}
+.foot{color:var(--mut);font-size:12px;margin-top:24px}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Mi gimnasio</h1><p class="sub">Máquinas que hay y dónde están. Los datos se guardan en este navegador; usa «Exportar» para llevarlos al móvil.</p></div>
+  <div class="row">
+    <button class="btn sm" data-a="export">Exportar</button>
+    <button class="btn sm" data-a="import">Importar</button>
+    <input type="file" id="imp" accept="application/json,.json" class="hide">
+  </div>
+</header>
+<main>
+  <nav class="tabs" aria-label="Secciones">
+    <button data-a="tab" data-v="list">Listado</button>
+    <button data-a="tab" data-v="plan">Plano</button>
+  </nav>
+  <section id="v-list"></section>
+  <section id="v-plan" class="hide"></section>
+  <p class="foot">Catálogo Salter obtenido de salter.es (códigos M-xxxx, nombres traducidos). Las fotos son de Salter y se usan solo en este inventario personal. El código de modelo no está comprobado: marca «Modelo confirmado» en la ficha cuando lo verifiques en el gimnasio.</p>
+</main>
+
+<dialog id="dlg"></dialog>
+<input type="file" id="photoIn" accept="image/*" class="hide">
+
+<script>
+const CATALOG = /*__CATALOG__*/null;
+</script>
+<script>
+'use strict';
+const MUSCLES = {
+  chest:['Pecho','pectoral'], shoulders:['Hombros','deltoides'], biceps:['Bíceps','parte delantera del brazo'], triceps:['Tríceps','parte trasera del brazo'],
+  lats:['Dorsales','laterales de la espalda'], upper_back:['Espalda alta','entre los omóplatos'], lower_back:['Lumbares','espalda baja'], abs:['Abdomen','abdominales y oblicuos'],
+  glutes:['Glúteos',''], quads:['Cuádriceps','muslo delantero'], hamstrings:['Isquiotibiales','muslo trasero'], adductors:['Aductores','cara interna del muslo'],
+  calves:['Gemelos','pantorrilla'], full:['Varios','multiestación'],
+};
+const KEY = 'gymmap:v1';
+const MAX_COLS = 30, MAX_ROWS = 6;
+const SILHOUETTE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 305"><rect width="236" height="305" fill="#eef0f4"/><path d="M60 250h116M80 250V120h30l30-50h20v180M110 120l-30 60" stroke="#9aa3b2" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+
+// ---------- Estado ----------
+const defaults = () => ({ version: 1, owned: {}, verified: {}, custom: [], hidden: {}, photos: {}, notes: {}, layout: { rows: 2, colsLeft: 17, colsRight: 25, cells: {} } });
+let S = load();
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) return normalize(JSON.parse(raw));
+  } catch { /* sin almacenamiento: se trabaja en memoria */ }
+  return defaults();
+}
+function normalize(o) {
+  const d = defaults();
+  const L = o.layout ?? {};
+  return {
+    ...d, ...o,
+    owned: o.owned ?? {}, verified: o.verified ?? {}, custom: Array.isArray(o.custom) ? o.custom : [], hidden: o.hidden ?? {}, photos: o.photos ?? {}, notes: o.notes ?? {},
+    layout: {
+      rows: clamp(L.rows ?? 2, 1, MAX_ROWS), colsLeft: clamp(L.colsLeft ?? 17, 0, MAX_COLS), colsRight: clamp(L.colsRight ?? 25, 0, MAX_COLS), cells: L.cells ?? {},
+    },
+  };
+}
+let saveWarned = false;
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch { if (!saveWarned) { saveWarned = true; toast('No se pudo guardar en el navegador (¿espacio lleno?). Exporta una copia.'); } }
+}
+function clamp(n, a, b) { return Math.min(b, Math.max(a, Math.round(Number(n)) || 0)); }
+
+// ---------- Catálogo ----------
+const allMachines = () => [...(CATALOG?.machines ?? []), ...S.custom.map((m) => ({ ...m, custom: true }))];
+const byId = (id) => allMachines().find((m) => m.id === id);
+const photoOf = (m) => S.photos[m.id] || m.photo || SILHOUETTE;
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const musclesTxt = (m) => (m.muscles ?? []).map((id) => MUSCLES[id]?.[0] ?? id);
+const placedIds = () => new Set(Object.values(S.layout.cells));
+const cellKey = (z, r, c) => `${z}:${r}:${c}`;
+
+// ---------- Vista ----------
+const ui = { tab: 'list', q: '', brand: '', series: '', muscle: '', onlyOwn: false, palQ: '', selected: null, zoom: 76 };
+
+function render() {
+  document.querySelectorAll('nav.tabs button').forEach((b) => { if (b.dataset.v === ui.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  document.getElementById('v-list').classList.toggle('hide', ui.tab !== 'list');
+  document.getElementById('v-plan').classList.toggle('hide', ui.tab !== 'plan');
+  if (ui.tab === 'list') renderList(); else renderPlan();
+}
+
+function matches(m) {
+  if (S.hidden[m.id]) return false;
+  if (ui.onlyOwn && !S.owned[m.id]) return false;
+  if (ui.brand && m.brand !== ui.brand) return false;
+  if (ui.series && (m.series ?? '') !== ui.series) return false;
+  if (ui.muscle && !(m.muscles ?? []).includes(ui.muscle)) return false;
+  if (ui.q) {
+    const t = `${m.name} ${m.model} ${m.brand} ${m.title ?? ''} ${musclesTxt(m).join(' ')}`.toLowerCase();
+    return ui.q.toLowerCase().split(/\s+/).every((w) => t.includes(w));
+  }
+  return true;
+}
+
+function renderList() {
+  const all = allMachines().filter((m) => !S.hidden[m.id]);
+  const brands = [...new Set(all.map((m) => m.brand).filter(Boolean))].sort();
+  const series = [...new Set(all.map((m) => m.series).filter(Boolean))].sort();
+  const shown = all.filter(matches);
+  const own = all.filter((m) => S.owned[m.id]).length;
+  const opts = (arr, cur, all0) => `<option value="">${all0}</option>` + arr.map((v) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(v)}</option>`).join('');
+  const muscleOpts = `<option value="">Todos los músculos</option>` + Object.entries(MUSCLES).map(([id, [n]]) => `<option value="${id}" ${id === ui.muscle ? 'selected' : ''}>${n}</option>`).join('');
+  const el = document.getElementById('v-list');
+  const focus = document.activeElement?.id;
+  el.innerHTML = `
+    <div class="bar">
+      <input type="search" id="q" placeholder="Buscar (nombre, M-2043…)" value="${esc(ui.q)}">
+      <select id="fBrand">${opts(brands, ui.brand, 'Todas las marcas')}</select>
+      <select id="fSeries">${opts(series, ui.series, 'Todas las series')}</select>
+      <select id="fMuscle">${muscleOpts}</select>
+      <label class="row"><input type="checkbox" id="fOwn" ${ui.onlyOwn ? 'checked' : ''}> Solo las de mi gimnasio</label>
+      <button class="btn pri" data-a="add">+ Añadir máquina</button>
+      <span class="count">${shown.length} de ${all.length} · <b>${own}</b> en mi gimnasio</span>
+    </div>
+    <div class="grid">${shown.map(card).join('') || '<p class="meta">Nada coincide con el filtro.</p>'}</div>`;
+  if (focus === 'q') { const q = document.getElementById('q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+}
+
+function card(m) {
+  const own = !!S.owned[m.id];
+  return `<article class="card ${own ? 'own' : ''}">
+    <div class="ph" data-a="info" data-id="${esc(m.id)}" style="cursor:pointer"><img src="${photoOf(m)}" alt="${esc(m.name)}" loading="lazy"></div>
+    <div class="bd">
+      <div class="nm">${esc(m.name)}</div>
+      <div class="meta">${esc(m.brand ?? '')} ${esc(m.model ?? '')}${m.series ? ' · ' + esc(m.series) : ''}${S.verified[m.id] ? ' · <span style="color:var(--ok)">confirmado</span>' : ''}</div>
+      <div class="chips">${musclesTxt(m).map((n) => `<span class="chip">${esc(n)}</span>`).join('')}</div>
+    </div>
+    <label class="own-l"><input type="checkbox" data-a="own" data-id="${esc(m.id)}" ${own ? 'checked' : ''}> Está en mi gimnasio</label>
+  </article>`;
+}
+
+// ---------- Plano ----------
+function renderPlan() {
+  const { rows, colsLeft, colsRight, cells } = S.layout;
+  const placed = placedIds();
+  const owned = allMachines().filter((m) => S.owned[m.id] && !S.hidden[m.id]);
+  const pending = owned.filter((m) => !placed.has(m.id) && (!ui.palQ || `${m.name} ${m.model}`.toLowerCase().includes(ui.palQ.toLowerCase())));
+  const zone = (z, label, cols) => `<div class="zone"><h3>${label} · ${rows}×${cols}</h3>
+    <div class="zg" style="grid-template-columns:repeat(${cols},var(--cell))">${Array.from({ length: rows * cols }, (_, i) => {
+      const r = Math.floor(i / cols), c = i % cols, k = cellKey(z, r, c), m = byId(cells[k]);
+      return `<div class="cell" data-cell="${k}"><span class="ix">${c + 1}</span>${m ? pm(m, k) : ''}</div>`;
+    }).join('')}</div></div>`;
+  const el = document.getElementById('v-plan');
+  const focus = document.activeElement?.id;
+  el.innerHTML = `
+    <div class="bar">
+      <label class="row">Filas <input type="number" id="rows" min="1" max="${MAX_ROWS}" value="${rows}"></label>
+      <label class="row">Columnas izquierda <input type="number" id="cl" min="0" max="${MAX_COLS}" value="${colsLeft}"></label>
+      <label class="row">Columnas derecha <input type="number" id="cr" min="0" max="${MAX_COLS}" value="${colsRight}"></label>
+      <label class="row">Tamaño <input type="range" id="zoom" min="48" max="120" step="4" value="${ui.zoom}"></label>
+      <span class="count">${placed.size} colocadas · ${owned.length - [...placed].filter((id) => S.owned[id]).length} por colocar</span>
+    </div>
+    <p class="legend">Arrastra una máquina del panel a una celda (en el móvil: mantén pulsado y arrastra, o toca la máquina y luego la celda). Toca una máquina colocada para ver su ficha. Máx. ${MAX_COLS} columnas por lado.</p>
+    <div class="plan-wrap">
+      <aside class="pal" data-pal="1">
+        <b>Por colocar</b>
+        <input type="search" id="palq" placeholder="Filtrar…" value="${esc(ui.palQ)}">
+        <div class="pal-list">${pending.map((m) => pm(m, 'pal')).join('') || `<span class="meta">${owned.length ? 'Todas colocadas 🎉' : 'Marca máquinas con «Está en mi gimnasio» en el Listado.'}</span>`}</div>
+        <div class="trash" data-trash="1">Soltar aquí para quitar del plano</div>
+      </aside>
+      <div class="board" style="--cell:${ui.zoom}px"><div class="zones">${zone('L', 'Izquierda', colsLeft)}${zone('R', 'Derecha', colsRight)}</div></div>
+    </div>`;
+  if (focus === 'palq') { const q = document.getElementById('palq'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+}
+const pm = (m, from) => `<div class="pm ${ui.selected === m.id ? 'sel' : ''}" data-drag="${esc(m.id)}" data-from="${esc(from)}" title="${esc(m.name)}"><img src="${photoOf(m)}" alt=""><span>${esc(from === 'pal' ? m.name : (m.model ?? m.name))}${from === 'pal' && m.model ? `<br><small class="meta">${esc(m.model)}</small>` : ''}</span></div>`;
+
+// ---------- Operaciones del plano (puras sobre S.layout) ----------
+function place(id, to, from) {
+  const cells = S.layout.cells;
+  const prev = cells[to];
+  for (const k of Object.keys(cells)) if (cells[k] === id) delete cells[k];
+  if (prev && prev !== id && from && from !== 'pal' && S.layout.cells[from] === undefined) cells[from] = prev; // intercambio
+  cells[to] = id;
+}
+function unplace(id) { for (const k of Object.keys(S.layout.cells)) if (S.layout.cells[k] === id) delete S.layout.cells[k]; }
+function resize(rows, cl, cr) {
+  const L = S.layout, nr = clamp(rows, 1, MAX_ROWS), ncl = clamp(cl, 0, MAX_COLS), ncr = clamp(cr, 0, MAX_COLS);
+  const out = Object.keys(L.cells).filter((k) => { const [z, r, c] = k.split(':'); return Number(r) >= nr || Number(c) >= (z === 'L' ? ncl : ncr); });
+  if (out.length && !confirm(`${out.length} máquina(s) quedan fuera del plano y volverán al panel «Por colocar». ¿Continuar?`)) return false;
+  out.forEach((k) => delete L.cells[k]);
+  L.rows = nr; L.colsLeft = ncl; L.colsRight = ncr;
+  return true;
+}
+
+// ---------- Arrastrar ----------
+let drag = null, suppressClick = false;
+document.addEventListener('pointerdown', (e) => {
+  const el = e.target.closest('[data-drag]');
+  if (!el || e.button > 0) return;
+  drag = { id: el.dataset.drag, from: el.dataset.from, el, sx: e.clientX, sy: e.clientY, active: false, touch: e.pointerType === 'touch', ghost: null, timer: null };
+  if (drag.touch) drag.timer = setTimeout(() => { if (drag) beginDrag(e.clientX, e.clientY); }, 260);
+});
+document.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const dist = Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy);
+  if (!drag.active) {
+    if (drag.touch) { if (dist > 10) { clearTimeout(drag.timer); drag = null; } return; } // era un desplazamiento
+    if (dist > 5) beginDrag(e.clientX, e.clientY); else return;
+  }
+  moveGhost(e.clientX, e.clientY);
+});
+document.addEventListener('touchmove', (e) => { if (drag?.active) e.preventDefault(); }, { passive: false });
+document.addEventListener('pointerup', (e) => endDrag(e.clientX, e.clientY, true));
+document.addEventListener('pointercancel', () => endDrag(0, 0, false));
+document.addEventListener('contextmenu', (e) => { if (e.target.closest('[data-drag]')) e.preventDefault(); });
+
+function beginDrag(x, y) {
+  drag.active = true;
+  const g = drag.el.cloneNode(true);
+  g.classList.add('ghost'); g.style.width = '120px'; g.style.position = 'fixed'; g.style.inset = 'auto';
+  document.body.appendChild(g); drag.ghost = g; drag.el.style.opacity = '.35';
+  moveGhost(x, y);
+}
+function moveGhost(x, y) {
+  drag.ghost.style.left = x + 'px'; drag.ghost.style.top = y + 'px';
+  document.querySelectorAll('.over,.drop').forEach((n) => n.classList.remove('over', 'drop'));
+  const t = targetAt(x, y);
+  if (t?.dataset.cell) t.classList.add('over'); else if (t?.dataset.trash) t.classList.add('over'); else if (t?.dataset.pal) t.classList.add('drop');
+}
+const targetAt = (x, y) => document.elementFromPoint(x, y)?.closest('[data-cell],[data-pal],[data-trash]');
+function endDrag(x, y, drop) {
+  if (!drag) return;
+  clearTimeout(drag.timer);
+  const d = drag; drag = null;
+  if (!d.active) return;
+  suppressClick = true; setTimeout(() => { suppressClick = false; }, 0);
+  d.ghost.remove(); d.el.style.opacity = '';
+  document.querySelectorAll('.over,.drop').forEach((n) => n.classList.remove('over', 'drop'));
+  if (!drop) return;
+  const t = targetAt(x, y);
+  if (t?.dataset.cell) place(d.id, t.dataset.cell, d.from);
+  else if (t?.dataset.trash || t?.dataset.pal) unplace(d.id);
+  else return;
+  ui.selected = null; save(); render();
+}
+
+// ---------- Acciones ----------
+document.addEventListener('click', (e) => {
+  if (suppressClick) return;
+  const cell = e.target.closest('[data-cell]');
+  const chip = e.target.closest('[data-drag]');
+  if (chip && chip.dataset.from === 'pal') { ui.selected = ui.selected === chip.dataset.drag ? null : chip.dataset.drag; renderPlan(); return; }
+  if (cell && ui.selected) { place(ui.selected, cell.dataset.cell, 'pal'); ui.selected = null; save(); renderPlan(); return; }
+  if (chip) { openInfo(chip.dataset.drag); return; }
+  const a = e.target.closest('[data-a]');
+  if (!a) return;
+  const id = a.dataset.id;
+  switch (a.dataset.a) {
+    case 'tab': ui.tab = a.dataset.v; ui.selected = null; render(); break;
+    case 'info': openInfo(id); break;
+    case 'add': openForm(); break;
+    case 'export': exportJson(); break;
+    case 'import': document.getElementById('imp').click(); break;
+  }
+});
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.dataset.a === 'own') { if (t.checked) S.owned[t.dataset.id] = true; else { delete S.owned[t.dataset.id]; unplace(t.dataset.id); } save(); renderList(); return; }
+  if (t.id === 'fBrand') { ui.brand = t.value; renderList(); }
+  else if (t.id === 'fSeries') { ui.series = t.value; renderList(); }
+  else if (t.id === 'fMuscle') { ui.muscle = t.value; renderList(); }
+  else if (t.id === 'fOwn') { ui.onlyOwn = t.checked; renderList(); }
+  else if (['rows', 'cl', 'cr'].includes(t.id)) {
+    const v = (id) => document.getElementById(id).value;
+    if (resize(v('rows'), v('cl'), v('cr'))) save();
+    renderPlan();
+  } else if (t.id === 'imp') importJson(t.files[0]);
+});
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.id === 'q') { ui.q = t.value; renderList(); }
+  else if (t.id === 'palq') { ui.palQ = t.value; renderPlan(); }
+  else if (t.id === 'zoom') { ui.zoom = Number(t.value); document.querySelector('.board')?.style.setProperty('--cell', ui.zoom + 'px'); }
+});
+
+// ---------- Fichas ----------
+const dlg = document.getElementById('dlg');
+function openInfo(id) {
+  const m = byId(id); if (!m) return;
+  const placedAt = Object.entries(S.layout.cells).find(([, v]) => v === id)?.[0];
+  const [z, r, c] = placedAt ? placedAt.split(':') : [];
+  const mus = (m.muscles ?? []).map((k) => MUSCLES[k] ? `${MUSCLES[k][0]}${MUSCLES[k][1] ? ` (${MUSCLES[k][1]})` : ''}` : k).join(', ');
+  dlg.innerHTML = `<img class="big" src="${photoOf(m)}" alt="${esc(m.name)}">
+    <h2 style="margin:0">${esc(m.name)}</h2>
+    <p class="meta">${esc(m.brand ?? '')} ${esc(m.model ?? '')}${m.title ? ' · «' + esc(m.title) + '»' : ''}${m.series ? ' · ' + esc(m.series) : ''}</p>
+    <p><b>Trabaja:</b> ${esc(mus) || 'sin indicar'}</p>
+    <p><b>Ubicación:</b> ${placedAt ? `zona ${z === 'L' ? 'izquierda' : 'derecha'}, fila ${Number(r) + 1}, columna ${Number(c) + 1}` : 'sin colocar en el plano'}</p>
+    <label class="row"><input type="checkbox" id="dOwn" ${S.owned[id] ? 'checked' : ''}> Está en mi gimnasio</label>
+    <label class="row"><input type="checkbox" id="dVer" ${S.verified[id] ? 'checked' : ''}> Modelo confirmado (el código coincide con la máquina real)</label>
+    <label class="f">Mis notas (ajustes del asiento, peso inicial, para qué la uso…)<textarea id="dNote">${esc(S.notes[id] ?? '')}</textarea></label>
+    ${m.source ? `<p class="meta"><a href="${esc(m.source)}" target="_blank" rel="noopener noreferrer">Ficha en salter.es</a></p>` : ''}
+    <div class="row">
+      <button class="btn sm" id="dPhoto">Cambiar foto</button>
+      ${S.photos[id] ? '<button class="btn sm" id="dPhotoDel">Quitar mi foto</button>' : ''}
+      ${placedAt ? '<button class="btn sm" id="dUnplace">Quitar del plano</button>' : ''}
+      ${m.custom ? '<button class="btn sm" id="dEdit">Editar</button><button class="btn sm danger" id="dDel">Borrar máquina</button>' : '<button class="btn sm" id="dHide">Ocultar del catálogo</button>'}
+      <button class="btn pri" id="dOk" style="margin-left:auto">Cerrar</button>
+    </div>`;
+  const $ = (s) => dlg.querySelector(s);
+  const done = () => { S.notes[id] = $('#dNote').value.trim() || undefined; if (!S.notes[id]) delete S.notes[id]; save(); dlg.close(); render(); };
+  $('#dOk').onclick = done;
+  dlg.onclose = null;
+  $('#dOwn').onchange = (e) => { if (e.target.checked) S.owned[id] = true; else { delete S.owned[id]; unplace(id); } };
+  $('#dVer').onchange = (e) => { if (e.target.checked) S.verified[id] = true; else delete S.verified[id]; };
+  $('#dPhoto').onclick = () => pickPhoto((data) => { S.photos[id] = data; save(); openInfo(id); });
+  $('#dPhotoDel')?.addEventListener('click', () => { delete S.photos[id]; save(); openInfo(id); });
+  $('#dUnplace')?.addEventListener('click', () => { unplace(id); save(); openInfo(id); });
+  $('#dHide')?.addEventListener('click', () => { if (confirm('¿Ocultar esta máquina del catálogo? (se puede recuperar importando una copia anterior)')) { S.hidden[id] = true; delete S.owned[id]; unplace(id); done(); } });
+  $('#dDel')?.addEventListener('click', () => { if (confirm('¿Borrar esta máquina?')) { S.custom = S.custom.filter((x) => x.id !== id); delete S.owned[id]; delete S.photos[id]; unplace(id); done(); } });
+  $('#dEdit')?.addEventListener('click', () => { save(); openForm(id); });
+  dlg.showModal();
+}
+
+function openForm(editId) {
+  const m = editId ? S.custom.find((x) => x.id === editId) : null;
+  let photo = m ? S.photos[m.id] ?? '' : '';
+  const mus = Object.entries(MUSCLES).map(([k, [n]]) => `<label class="row"><input type="checkbox" name="mu" value="${k}" ${m?.muscles?.includes(k) ? 'checked' : ''}> ${n}</label>`).join('');
+  dlg.innerHTML = `<h2 style="margin:0 0 6px">${m ? 'Editar máquina' : 'Añadir máquina'}</h2>
+    <label class="f">Nombre (qué es) <input type="text" id="fName" value="${esc(m?.name ?? '')}" placeholder="Ej.: Prensa de piernas"></label>
+    <div class="row"><label class="f" style="flex:1">Marca <input type="text" id="fBr" list="brands" value="${esc(m?.brand ?? '')}" placeholder="Salter, Technogym…"></label>
+    <label class="f" style="flex:1">Modelo/código <input type="text" id="fMo" value="${esc(m?.model ?? '')}"></label></div>
+    <datalist id="brands">${[...new Set(allMachines().map((x) => x.brand).filter(Boolean))].map((b) => `<option value="${esc(b)}">`).join('')}</datalist>
+    <fieldset style="border:1px solid var(--line);border-radius:8px"><legend class="meta">Músculos que trabaja</legend><div class="row">${mus}</div></fieldset>
+    <div class="row" style="margin-top:8px"><button class="btn sm" id="fPh">Hacer/elegir foto</button><img id="fPrev" alt="" style="height:60px;border-radius:6px;${photo ? '' : 'display:none'}" src="${photo}"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="fCancel">Cancelar</button><button class="btn pri" id="fSave" style="margin-left:auto">Guardar</button></div>`;
+  const $ = (s) => dlg.querySelector(s);
+  $('#fPh').onclick = () => pickPhoto((d) => { photo = d; const p = $('#fPrev'); p.src = d; p.style.display = ''; });
+  $('#fCancel').onclick = () => { dlg.close(); render(); };
+  $('#fSave').onclick = () => {
+    const name = $('#fName').value.trim();
+    if (!name) { toast('Pon un nombre'); return; }
+    const rec = { id: m?.id ?? `own-${Date.now().toString(36)}`, brand: $('#fBr').value.trim(), model: $('#fMo').value.trim(), name, muscles: [...dlg.querySelectorAll('[name=mu]:checked')].map((x) => x.value) };
+    if (m) S.custom = S.custom.map((x) => (x.id === m.id ? rec : x)); else { S.custom.push(rec); S.owned[rec.id] = true; }
+    if (photo) S.photos[rec.id] = photo; else delete S.photos[rec.id];
+    save(); dlg.close(); render();
+  };
+  dlg.showModal();
+}
+
+// ---------- Fotos ----------
+function pickPhoto(cb) {
+  const inp = document.getElementById('photoIn');
+  inp.value = '';
+  inp.onchange = async () => {
+    const f = inp.files[0]; if (!f) return;
+    try { cb(await shrink(f, 600)); } catch { toast('No se pudo leer la imagen'); }
+  };
+  inp.click();
+}
+function shrink(file, max) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.8));
+    };
+    img.onerror = rej; img.src = url;
+  });
+}
+
+// ---------- Exportar / importar ----------
+function exportJson() {
+  const out = { app: 'gymmap', version: 1, exportedAt: new Date().toISOString(), data: S };
+  const blob = new Blob([JSON.stringify(out)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `mi-gimnasio-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+async function importJson(file) {
+  if (!file) return;
+  try {
+    const j = JSON.parse(await file.text());
+    if (j.app !== 'gymmap' || !j.data) throw new Error('formato');
+    if (!confirm('Esto reemplaza los datos actuales de este navegador. ¿Continuar?')) return;
+    S = normalize(j.data); save(); render(); toast('Importado');
+  } catch { toast('El archivo no es una copia válida de «Mi gimnasio»'); }
+  document.getElementById('imp').value = '';
+}
+
+let tt;
+function toast(msg) {
+  document.querySelector('.toast')?.remove();
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; t.setAttribute('role', 'status'); document.body.appendChild(t);
+  clearTimeout(tt); tt = setTimeout(() => t.remove(), 3500);
+}
+
+// Ganchos de prueba (solo localhost/file): estado y operaciones
+window.__gym = { get S() { return S; }, place, unplace, resize, render };
+render();
+</script>
+</body>
+</html>
